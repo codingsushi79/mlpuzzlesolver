@@ -1,0 +1,35 @@
+@puzzle mini_sudoku
+@version 1
+@category fill
+@meta description "4x4 Sudoku — great for quick ML training demos"
+
+# --- State ---
+@state grid 4 4
+@cell empty | digit:1-4
+
+# --- Rules / constraints ---
+@constraint row_unique row * unique
+@constraint col_unique col * unique
+@constraint box_unique box 2 2 unique
+
+# --- Actions ---
+@action set(row, col, value)
+  @require cell empty
+  @require value in 1..4
+  @require valid_move
+
+# --- Solution guide (autocheck during training) ---
+@solution
+  check: all_filled
+  check: row_unique
+  check: col_unique
+  check: box_unique 2 2
+
+# --- Walkthrough guide ---
+@walkthru set
+  "Place {value} in row {row}, column {col}."
+  @when naked_single: "This is the only valid number for this cell."
+  @when hidden_single: "This is the only cell in the {unit} that can take {value}."
+
+@walkthru default
+  "Step {step}: set {value} at row {row}, column {col}."

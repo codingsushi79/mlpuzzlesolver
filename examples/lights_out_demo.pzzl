@@ -1,0 +1,7 @@
+@puzzle lights_out_demo
+@ref lights_out.prule
+
+grid:
+1 1 0
+1 0 1
+0 1 1

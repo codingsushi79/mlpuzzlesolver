@@ -1,0 +1,23 @@
+@puzzle mini_sudoku_easy
+@ref mini_sudoku.prule
+@meta difficulty easy
+
+grid:
+1 . 3 .
+. 2 . 4
+. . . .
+. . . .
+
+solution:
+  set(row=0, col=1, value=4)
+  set(row=0, col=3, value=2)
+  set(row=1, col=0, value=3)
+  set(row=1, col=2, value=1)
+  set(row=2, col=0, value=2)
+  set(row=2, col=2, value=4)
+  set(row=3, col=0, value=4)
+  set(row=3, col=2, value=2)
+  set(row=2, col=1, value=1)
+  set(row=2, col=3, value=3)
+  set(row=3, col=1, value=3)
+  set(row=3, col=3, value=1)

@@ -1,0 +1,27 @@
+@puzzle rubiks_cube
+@version 1
+@category permutation
+@meta description "3x3 Rubik's cube using six side-map faces"
+
+# Six face side maps (U R F D L B)
+@state cube 3
+@faces U R F D L B
+@cell sticker:W,R,G,Y,O,B
+
+# Each face must be a uniform color when solved
+@constraint cube_solved faces_uniform
+
+@action turn(notation)
+  @require notation in U D L R F B
+
+@solution
+  check: cube_solved
+  check: faces_uniform
+
+@walkthru turn
+  "Turn {notation} — rotate the {face_name} face."
+  @when inverse: "This undoes the previous scramble turn."
+  @when setup: "This sets up the next layer."
+
+@walkthru default
+  "Step {step}: {notation}"

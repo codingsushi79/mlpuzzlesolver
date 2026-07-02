@@ -1,0 +1,32 @@
+@puzzle rubiks_single_u
+@ref rubiks_cube.prule
+@meta difficulty easy
+
+faces:
+  U:
+    W W W
+    W W W
+    W W W
+  R:
+    G G G
+    R R R
+    R R R
+  F:
+    O O O
+    G G G
+    G G G
+  D:
+    Y Y Y
+    Y Y Y
+    Y Y Y
+  L:
+    B B B
+    O O O
+    O O O
+  B:
+    R R R
+    B B B
+    B B B
+
+solution:
+  U'

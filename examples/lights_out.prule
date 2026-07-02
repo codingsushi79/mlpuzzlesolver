@@ -1,0 +1,24 @@
+@puzzle lights_out
+@version 1
+@category toggle
+@meta description "3x3 Lights Out — toggle cells to turn all lights off (0)"
+@meta toggle_neighbors true
+
+@state grid 3 3
+@cell digit:0-1
+
+@constraint all_off all cells equal 0
+
+@action toggle(row, col)
+  @require row in 0..2
+  @require col in 0..2
+
+@solution
+  check: all_off
+
+@walkthru toggle
+  "Toggle the light at row {row}, column {col}."
+  @when strategy: "This flip reduces the number of lit cells."
+
+@walkthru default
+  "Step {step}: toggle ({row}, {col})."
